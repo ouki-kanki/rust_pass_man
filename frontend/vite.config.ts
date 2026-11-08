@@ -1,14 +1,7 @@
-import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
-// https://vite.dev
+// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Prevent Vite from obscuring Tauri rust errors
-  clearScreen: false,
-  // Tauri expects a fixed port so it knows where to look for the frontend dev assets
-  server: {
-    port: 1420,
-    strictPort: true,
-  },
 })

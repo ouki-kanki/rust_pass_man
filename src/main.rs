@@ -19,6 +19,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("Connected to database!");
 
+    tauri::Builder::default()
+        .manage(pool)
+        .run(tauri::generate_context!("tauri.conf.json"))
+        .expect("error while running the application");
+
 
     Ok(())
 }
