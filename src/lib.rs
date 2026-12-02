@@ -1,5 +1,30 @@
+use tauri::Manager;
+
+use crate::database::DatabasePool;
+
+pub mod commands;
 pub mod database;
 pub mod models;
 mod crypto;
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .setup(|app| {
+            let app_dir = app.path().app_data_dir()?;
+            std::fs::create_dir_all(&app_dir)?;
+
+            let db_path = app_dir.join("passman.db");
+
+            let db_pool = DatabasePool::new(db_path.to_str().unwrap())?;
+            app.manage(db_pool);
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::create_password_entry
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}

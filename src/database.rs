@@ -11,7 +11,14 @@ impl DatabasePool {
 
     pub fn new(database_url: &str) -> Result<Self> {
 
-        let manager = SqliteConnectionManager::file(database_url);
+        let manager = SqliteConnectionManager::file(database_url)
+            .with_init(|conn| {
+                conn.execute_batch(
+                    "PRAGMA journal_mode = WAL;
+                          PRAGMA busy_timeout = 5000;"
+                )
+            });
+
         let pool = Pool::builder()
             .max_size(10)
             .build(manager)?;
