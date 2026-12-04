@@ -22,6 +22,7 @@ pub fn run() {
             app.manage(db_pool);
             Ok(())
         })
+
         .invoke_handler(tauri::generate_handler![
             commands::create_password_entry
         ])
