@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import './App.css'
 import { Insert } from './Insert'
 
 function App() {
+  console.log('the app component is ready')
 
   return (
     <>

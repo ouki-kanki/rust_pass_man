@@ -1,0 +1,87 @@
+import { Box, Label } from '@mantine/core'; // Standard Mantine components for styling
+
+// Container that wraps the form to handle vertical alignment and spacing
+.form__container {
+  display: grid;
+  gap: 0.5rem;
+  background-color: #f5f5f5;
+  padding: 1rem;
+}
+
+// Input field wrapper to align content vertically
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  label:first-of-type {
+    margin-top: 0.2rem; // Spacing before first label
+
+    // Apply Mantine Label styling if used
+    font-weight: bold;
+    font-size: 0.875rem;
+    color: #333;
+    display: block;
+
+    &::after {
+      content: '';
+      display: block;
+      height: 0.2rem;
+      width: 0;
+      background-color: var(--mantine-color-gray-filled); // Fallback
+    }
+  }
+}
+
+// Input styling with proper padding and borders
+.input-field {
+  padding: 0.625rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+
+  &:focus {
+    outline: none;
+    border-color: var(--mantine-primary-color-filled); // Mantine's primary color
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); // Subtle focus ring
+  }
+
+  &:hover {
+    border-color: #ccc;
+  }
+}
+
+// Button styling with Mantine's color scheme
+.submit-button {
+  padding: 0.625rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// Responsive adjustments for smaller screens
+@media (max-width: 640px) {
+  .form__container {
+    gap: 0.3rem;
+    padding: 0.5rem;
+  }
+
+  .field-group {
+    label {
+      font-size: 0.8125rem;
+    }
+
+    input {
+      font-size: 0.75rem;
+      padding: 0.5rem;
+    }
+  }
+}
