@@ -12,6 +12,12 @@ pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(
+            tauri_plugin_log::Builder::new()
+                .level(log::LevelFilter::Info)
+                .build(),
+        )
+
         .setup(|app| {
             let app_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&app_dir)?;
@@ -20,6 +26,7 @@ pub fn run() {
 
             let db_pool = DatabasePool::new(db_path.to_str().unwrap())?;
             app.manage(db_pool);
+            log::info!("Database pool connected at {:?}", db_path);
             Ok(())
         })
 
@@ -29,3 +36,4 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+

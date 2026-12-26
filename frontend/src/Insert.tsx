@@ -25,15 +25,21 @@ export function Insert() {
 
   const handleCreateTestEntry = async (values: PasswordEntryInput) => {
     setIsSubmitting(true);
+    console.log('submiting', values)
+
 
     try {
       if (values.id) {
         // NOT IMPLEMENTED
+        // EDIT
         await invoke("update_password_entry", { entry: values });
       } else {
+        // CREATION
+
         const created = await invoke<PasswordEntryInput>("create_password_entry", { entry: { ...values, id: null }});
 
         setStatus(`Created entry #${created.id ?? "unknown"}`)
+        setIsSubmitting(false);
       }
     } catch (err){
       setStatus(`Error: ${String(err)}`)

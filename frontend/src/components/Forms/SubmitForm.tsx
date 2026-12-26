@@ -14,7 +14,7 @@ interface SubmitFormProps {
   initialValues?: PasswordEntryInput | null;
   isSubmitting?: boolean;
   onSubmit: (values: PasswordEntryInput) => Promise<void> | void;
-  onCancel?: () => void;
+  onCancel: () => void;
 }
 
 const EMPTY_FORM: PasswordEntryInput = {
@@ -36,11 +36,13 @@ export const SubmitForm = ({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-
     await onSubmit(formValues);
+
     if (!isEditing) {
       setFormValues(EMPTY_FORM);
     }
+
+    onCancel()
   }
 
   return (
@@ -107,6 +109,7 @@ export const SubmitForm = ({
             <Button
               type="submit"
               size="md"
+              onClick={handleSubmit}
               loading={isSubmitting}
               radius="md"
             >
