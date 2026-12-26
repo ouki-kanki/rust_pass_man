@@ -31,10 +31,20 @@ impl DatabasePool {
 
     pub fn insert_entry(&self, entry: PasswordEntry) -> Result<PasswordEntry> {
         let conn = self.get_connection()?;
+        println!("test insert");
+
+        log::debug!(
+            "Inserting entry for app={}, username={:?}, email={:?}",
+            entry.app_name,
+            entry.username,
+            entry.email
+        );
+
         conn.execute(
             "INSERT INTO password_entries (app_name, username, email, password) VALUES (?, ?, ?, ?)",
             rusqlite::params![entry.app_name, entry.username, entry.email, entry.password],
         )?;
+        log::info!("Created password entry for app: {}", entry.app_name);
 
         Ok(PasswordEntry {
             id: Some(conn.last_insert_rowid() as i32),

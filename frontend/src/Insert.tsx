@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { invoke } from "@tauri-apps/api/core";
 import { SubmitForm, type PasswordEntryInput} from "./components/Forms/SubmitForm"
+import { useToast } from './hooks/useToast';
 
 
 export function Insert() {
@@ -8,6 +9,7 @@ export function Insert() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingEntry, setEditingEntry] = useState<PasswordEntryInput | null>(null);
   const [status, setStatus] = useState("");
+  const toast = useToast()
 
   const openCreateForm = () => {
     setEditingEntry(null);
@@ -36,12 +38,16 @@ export function Insert() {
       } else {
         // CREATION
 
+        console.log("inside the insert")
+
         const created = await invoke<PasswordEntryInput>("create_password_entry", { entry: { ...values, id: null }});
 
         setStatus(`Created entry #${created.id ?? "unknown"}`)
         setIsSubmitting(false);
       }
     } catch (err){
+      toast.error(`${String(err)}`)
+
       setStatus(`Error: ${String(err)}`)
     } finally {
       setIsSubmitting(false)

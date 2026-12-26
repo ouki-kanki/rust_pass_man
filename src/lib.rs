@@ -22,11 +22,19 @@ pub fn run() {
             let app_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&app_dir)?;
 
+
             let db_path = app_dir.join("passman.db");
 
             let db_pool = DatabasePool::new(db_path.to_str().unwrap())?;
             app.manage(db_pool);
             log::info!("Database pool connected at {:?}", db_path);
+
+            // remove for production
+            #[cfg(debug_assertions)]
+            if let Some(window) = app.get_webview_window("main") {
+                window.open_devtools();
+            }
+
             Ok(())
         })
 
