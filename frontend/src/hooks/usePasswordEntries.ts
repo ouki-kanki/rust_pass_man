@@ -53,6 +53,7 @@ export function usePasswordEntries() {
             'create_password_entry',
             { entry: { ...values, id: null } }
           );
+          toast.success(`entry ${values.appName} created`)
           // setStatus(`Created entry #${created.id ?? 'unknown'}`);
         }
 

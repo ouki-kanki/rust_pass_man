@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Table,
   Text,
   ActionIcon,
   Group,
-  Container,
-  Title,
+  CopyButton,
   Loader,
   Alert,
   Paper,
-} from '@mantine/core';
+  Tooltip,
+  Flex,
+} from "@mantine/core";
 
 export interface PasswordEntry {
   id: number | null;
@@ -25,9 +26,10 @@ export interface PasswordTableProps {
   error: string | null;
 }
 
-
 export function PasswordTable({ entries, loading, error }: PasswordTableProps) {
-  const [visiblePasswords, setVisiblePasswords] = useState<Record<number, boolean>>({});
+  const [visiblePasswords, setVisiblePasswords] = useState<
+    Record<number, boolean>
+  >({});
 
   const togglePasswordVisibility = (index: number) => {
     setVisiblePasswords((prev) => ({
@@ -54,29 +56,94 @@ export function PasswordTable({ entries, loading, error }: PasswordTableProps) {
 
   const rows = entries.map((entry, index) => {
     const isVisible = !!visiblePasswords[index];
-    const key = entry.id ?? index;
+    const rowKey = entry.id ?? index;
 
     return (
-      <Table.Tr key={key}>
-        <Table.Td fw={500} ta="left">{entry.appName}</Table.Td>
-
-        <Table.Td ta='left'>{entry.username || <Text c="dimmed" size="sm">—</Text>}</Table.Td>
-
-        <Table.Td ta="left">{entry.email || <Text c="dimmed" size="sm">—</Text>}</Table.Td>
-        <Table.Td>
-          <Group gap="xs" wrap="nowrap">
-            <Text ff="monospace" size="sm">
-              {isVisible ? entry.password : '••••••••••••'}
+      <Table.Tr key={rowKey}>
+        <Table.Td
+          ta="left"
+          fw={500}
+          style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+        >
+          {entry.appName}
+        </Table.Td>
+        <Table.Td
+          ta="left"
+          style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+        >
+          {entry.username || (
+            <Text component="span" c="dimmed" size="sm">
+              —
             </Text>
-            <ActionIcon
-              variant="subtle"
+          )}
+        </Table.Td>
+        <Table.Td
+          ta="left"
+          style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+        >
+          {entry.email || (
+            <Text component="span" c="dimmed" size="sm">
+              —
+            </Text>
+          )}
+        </Table.Td>
+        <Table.Td ta="left" style={{ minWidth: 260 }}>
+          <Flex
+            justify="space-between"
+            align="center"
+            gap="xs"
+            wrap="nowrap"
+            w="100%"
+          >
+            <Text
+              component="span"
+              ff="monospace"
               size="sm"
-              onClick={() => togglePasswordVisibility(index)}
-              aria-label={isVisible ? 'Hide password' : 'Show password'}
+              maw={220}
+              style={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
             >
-              {isVisible ? '🙈' : '👁️'}
-            </ActionIcon>
-          </Group>
+              {isVisible ? entry.password : "••••••••••"}
+            </Text>
+
+            <Group gap={4} wrap="nowrap" style={{ flexShrink: 0 }}>
+              <CopyButton value={entry.password} timeout={1500}>
+                {({ copied, copy }) => (
+                  <Tooltip
+                    label={copied ? "Copied" : "Copy password"}
+                    withArrow
+                  >
+                    <ActionIcon
+                      variant="subtle"
+                      size="sm"
+                      color={copied ? "teal" : "gray"}
+                      onClick={copy}
+                      aria-label="Copy password"
+                    >
+                      {copied ? "✓" : "📋"}
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </CopyButton>
+
+              <Tooltip
+                label={isVisible ? "Hide password" : "Show password"}
+                withArrow
+              >
+                <ActionIcon
+                  variant="subtle"
+                  size="sm"
+                  onClick={() => togglePasswordVisibility(index)}
+                  aria-label={isVisible ? "Hide password" : "Show password"}
+                >
+                  {isVisible ? "🙈" : "👁️"}
+                </ActionIcon>
+              </Tooltip>
+            </Group>
+          </Flex>
         </Table.Td>
       </Table.Tr>
     );
@@ -84,7 +151,7 @@ export function PasswordTable({ entries, loading, error }: PasswordTableProps) {
 
   return (
     <Paper withBorder radius="md" p="md">
-      <Table.ScrollContainer minWidth={500}>
+      <Table.ScrollContainer minWidth={600}>
         <Table striped highlightOnHover verticalSpacing="sm">
           <Table.Thead>
             <Table.Tr>
