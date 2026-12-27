@@ -39,7 +39,8 @@ pub fn run() {
         })
 
         .invoke_handler(tauri::generate_handler![
-            commands::create_password_entry
+            commands::create_password_entry,
+            commands::get_all_password_entries
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

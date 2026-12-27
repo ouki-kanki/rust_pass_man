@@ -1,6 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Box, Input, TextInput, Button, Grid, Group } from '@mantine/core';
-import styles from './submitForm.module.scss'; // Import our custom styles
 
 export interface PasswordEntryInput {
   id?: number | null;
